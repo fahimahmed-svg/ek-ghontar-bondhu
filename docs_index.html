@@ -41,6 +41,10 @@ label{font-weight:600;display:block;margin:13px 0 6px}
 input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d8e4dd;border-radius:10px;font:inherit;background:white}
 textarea{min-height:85px;resize:vertical}.submit{background:var(--green);color:white;margin-top:16px}
 .note{font-size:13px;color:var(--muted);line-height:1.6}
+.founder{max-width:760px;margin:36px auto;padding:22px;border:1px solid #dce8e1;border-radius:20px;background:#f7fbf8;display:flex;align-items:center;gap:18px}
+.founder-photo{width:92px;height:92px;flex:0 0 92px;border-radius:50%;background:#e5eee8;border:2px dashed #9bb7a5;display:flex;align-items:center;justify-content:center;color:#426b55;font-size:12px;text-align:center;padding:8px}
+.founder h2{margin:0 0 6px;font-size:21px}.founder p{margin:4px 0;color:#52665a;font-size:14px}
+@media(max-width:520px){.founder{align-items:flex-start;padding:16px}.founder-photo{width:76px;height:76px;flex-basis:76px}}
 footer{background:#102f28;color:#d7e9df;padding:28px 20px;text-align:center;font-size:14px}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#123b32;color:white;padding:12px 18px;border-radius:12px;display:none;max-width:90%;z-index:5}
 @media(max-width:760px){nav a{margin-left:8px;font-size:12px}.hero{grid-template-columns:1fr;margin-top:38px}.hero-card{display:none}.cards{grid-template-columns:1fr 1fr}.stats{padding:13px}.stat b{font-size:19px}}
@@ -73,6 +77,10 @@ footer{background:#102f28;color:#d7e9df;padding:28px 20px;text-align:center;font
 <label for="name">আপনার নাম</label><input id="name" required maxlength="40" placeholder="যেমন: ফাহিম">
 <label for="skill">আপনি কী শেখাতে পারেন?</label><input id="skill" required maxlength="70" placeholder="যেমন: ইংরেজি, Canva, গণিত">
 <label for="want">আপনি কী শিখতে চান?</label><input id="want" required maxlength="70" placeholder="যেমন: ভিডিও এডিটিং">
+<label for="division">বিভাগ</label><select id="division" required><option value="">বিভাগ নির্বাচন করুন</option><option>ঢাকা</option><option>চট্টগ্রাম</option><option>রাজশাহী</option><option>খুলনা</option><option>বরিশাল</option><option>সিলেট</option><option>রংপুর</option><option>ময়মনসিংহ</option></select>
+<label for="district">জেলা</label><input id="district" required maxlength="50" placeholder="যেমন: সিলেট">
+<label for="upazila">উপজেলা</label><input id="upazila" required maxlength="50" placeholder="যেমন: দক্ষিণ সুরমা">
+<p class="note">আপনার বিভাগ, জেলা ও উপজেলা প্রোফাইলে এলাকার পরিচয় হিসেবে দেখানোর জন্য। বাসার ঠিকানা দেবেন না।</p>
 <label for="mode">কীভাবে শিখতে চান?</label><select id="mode"><option>অনলাইনে</option><option>সরাসরি দেখা করে (নিরাপদ পাবলিক স্থানে)</option><option>দুটোই</option></select>
 <label for="contact">যোগাযোগের উপায় (ঐচ্ছিক)</label><input id="contact" maxlength="80" placeholder="ইমেইল বা যোগাযোগের অন্য উপায়">
 <label for="about">নিজের সম্পর্কে (ঐচ্ছিক)</label><textarea id="about" maxlength="250" placeholder="আপনার শেখার লক্ষ্য সম্পর্কে লিখুন"></textarea>
@@ -81,6 +89,10 @@ footer{background:#102f28;color:#d7e9df;padding:28px 20px;text-align:center;font
 </form></div>
 </section>
 </main>
+<section class="founder" aria-label="ওয়েবসাইট নির্মাতা">
+<div class="founder-photo">ছবি<br>পরে যোগ হবে</div>
+<div><h2>ফাহিম আহমেদ সাগর</h2><p><strong>Founder, CEO &amp; Developer</strong></p><p>এক ঘণ্টার বন্ধু ওয়েবসাইটের নির্মাতা</p></div>
+</section>
 <footer>এক ঘণ্টার বন্ধু • সময় দিন, দক্ষতা নিন!<br><span class="note">এটি একটি প্রাথমিক প্রোটোটাইপ। কাউকে টাকা, OTP, পাসওয়ার্ড বা সংবেদনশীল তথ্য দেবেন না।</span></footer>
 <div id="toast" role="status"></div>
 <script>
@@ -89,6 +101,6 @@ let filter='সব';
 function update(){const q=search.value.trim().toLowerCase();cards.forEach(c=>{const ok=(filter==='সব'||c.dataset.category===filter)&&c.innerText.toLowerCase().includes(q);c.style.display=ok?'flex':'none';});}
 chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;update();}));
 search.addEventListener('input',update);
-document.getElementById('joinForm').addEventListener('submit',e=>{e.preventDefault();const entry={name:document.getElementById('name').value,skill:document.getElementById('skill').value,want:document.getElementById('want').value,mode:document.getElementById('mode').value,contact:document.getElementById('contact').value,about:document.getElementById('about').value,created:new Date().toISOString()};let list=[];try{list=JSON.parse(localStorage.getItem('ekGhontaEntries')||'[]')}catch(_){}list.push(entry);localStorage.setItem('ekGhontaEntries',JSON.stringify(list));const t=document.getElementById('toast');t.textContent='ধন্যবাদ! ডেমো তথ্য এই ব্রাউজারে সংরক্ষিত হয়েছে।';t.style.display='block';setTimeout(()=>t.style.display='none',4000);e.target.reset();});
+document.getElementById('joinForm').addEventListener('submit',e=>{e.preventDefault();const entry={name:document.getElementById('name').value,skill:document.getElementById('skill').value,want:document.getElementById('want').value,division:document.getElementById('division').value,district:document.getElementById('district').value,upazila:document.getElementById('upazila').value,mode:document.getElementById('mode').value,contact:document.getElementById('contact').value,about:document.getElementById('about').value,created:new Date().toISOString()};let list=[];try{list=JSON.parse(localStorage.getItem('ekGhontaEntries')||'[]')}catch(_){}list.push(entry);localStorage.setItem('ekGhontaEntries',JSON.stringify(list));const t=document.getElementById('toast');t.textContent='ধন্যবাদ! ডেমো তথ্য এই ব্রাউজারে সংরক্ষিত হয়েছে।';t.style.display='block';setTimeout(()=>t.style.display='none',4000);e.target.reset();});
 </script>
 </body></html>
