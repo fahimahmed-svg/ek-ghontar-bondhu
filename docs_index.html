@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b32">
+<title>এক ঘণ্টার বন্ধু | সময় দিন, দক্ষতা নিন</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+:root{--green:#13795b;--dark:#123b32;--mint:#e8f6ef;--ink:#18332c;--muted:#66756f;--paper:#f7faf8;--line:#e2ebe6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Hind Siliguri',system-ui,sans-serif}
+header{background:linear-gradient(130deg,#123b32,#17694f);color:white;padding:22px max(5vw,20px) 62px}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:22px;display:flex;align-items:center;gap:9px}.logo{width:38px;height:38px;border-radius:13px;background:#d5f4e3;color:#126246;display:grid;place-items:center;font-weight:700}
+nav a{color:#e8fff2;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{max-width:1100px;margin:54px auto 0;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.16;margin:0 0 14px}.hero p{font-size:18px;color:#d6eee2;max-width:590px;line-height:1.7}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{border:0;border-radius:12px;padding:12px 19px;font:600 16px inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:#d9f6e5;color:#12563f}.outline{border:1px solid #a8d7bd;color:white;background:transparent}
+.hero-card{background:#ffffff14;border:1px solid #ffffff30;border-radius:22px;padding:24px;backdrop-filter:blur(8px)}
+.hero-card strong{font-size:40px;display:block}.hero-card span{color:#d6eee2}
+main{max-width:1100px;margin:-28px auto 60px;padding:0 20px}
+.stats{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;box-shadow:0 8px 30px #123b320c}
+.stat{text-align:center}.stat b{font-size:23px;color:var(--green);display:block}.stat small{color:var(--muted)}
+section{margin-top:44px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+h2{font-size:27px;margin:0 0 5px}.sub{color:var(--muted);margin:0}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.chip{border:1px solid var(--line);background:white;padding:8px 14px;border-radius:30px;cursor:pointer;color:var(--ink);font:inherit}
+.chip.active{background:var(--dark);color:white;border-color:var(--dark)}
+.search{width:100%;max-width:340px;padding:11px 14px;border:1px solid var(--line);border-radius:11px;font:inherit;background:white}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.tag{font-size:12px;color:var(--green);background:var(--mint);padding:5px 9px;border-radius:20px;align-self:flex-start}
+.card h3{margin:0;font-size:19px}.card p{margin:0;color:var(--muted);line-height:1.5;font-size:14px}
+.person{display:flex;align-items:center;gap:9px;margin-top:4px}.avatar{width:34px;height:34px;border-radius:50%;background:#e6f1eb;display:grid;place-items:center;color:var(--green);font-weight:700}
+.person small{color:var(--muted)}.card .btn{margin-top:auto;background:var(--mint);color:var(--green);text-align:center;font-size:14px}
+.callout{background:#eaf5ef;border-radius:20px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.formbox{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;max-width:650px}
+label{font-weight:600;display:block;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d8e4dd;border-radius:10px;font:inherit;background:white}
+textarea{min-height:85px;resize:vertical}.submit{background:var(--green);color:white;margin-top:16px}
+.note{font-size:13px;color:var(--muted);line-height:1.6}
+footer{background:#102f28;color:#d7e9df;padding:28px 20px;text-align:center;font-size:14px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#123b32;color:white;padding:12px 18px;border-radius:12px;display:none;max-width:90%;z-index:5}
+@media(max-width:760px){nav a{margin-left:8px;font-size:12px}.hero{grid-template-columns:1fr;margin-top:38px}.hero-card{display:none}.cards{grid-template-columns:1fr 1fr}.stats{padding:13px}.stat b{font-size:19px}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.brand{font-size:18px}nav a{display:none}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand"><div class="logo">১ঘ</div> এক ঘণ্টার বন্ধু</div><div><a href="#opportunities">দক্ষতা খুঁজুন</a><a href="#join">যোগ দিন</a></div></nav>
+<div class="hero">
+<div><h1>সময় দিন,<br>দক্ষতা নিন!</h1><p>আপনি যা জানেন, তা কাউকে শেখান। বিনিময়ে অন্যের কাছ থেকে নতুন কিছু শিখুন। এখানে টাকার বদলে বিনিময় হবে সময় ও জ্ঞান।</p>
+<div class="actions"><a class="btn primary" href="#opportunities">কাউকে খুঁজুন</a><a class="btn outline" href="#join">আমি শেখাতে চাই</a></div></div>
+<div class="hero-card"><strong>৬০ মিনিট</strong><span>এক ঘণ্টা সময় দিয়েই শুরু হতে পারে নতুন বন্ধুত্ব ও শেখার যাত্রা।</span><p>🤝 শেখা • শেখানো • দক্ষতা বিনিময়</p></div>
+</div>
+</header>
+<main>
+<div class="stats"><div class="stat"><b>০ টাকা</b><small>দক্ষতা বিনিময়ের জন্য</small></div><div class="stat"><b>৬০ মিনিট</b><small>একটি সেশনের প্রস্তাবিত সময়</small></div><div class="stat"><b>সবার জন্য</b><small>শেখা ও শেখানোর সুযোগ</small></div></div>
+<section id="opportunities">
+<div class="section-head"><div><h2>কী শিখতে চান?</h2><p class="sub">নমুনা পোস্ট থেকে আপনার পছন্দের বিষয় খুঁজুন।</p></div><input class="search" id="search" placeholder="দক্ষতা বা বিষয় লিখে খুঁজুন..." aria-label="দক্ষতা খুঁজুন"></div>
+<div class="filters"><button class="chip active" data-filter="সব">সব</button><button class="chip" data-filter="ভাষা">ভাষা</button><button class="chip" data-filter="প্রযুক্তি">প্রযুক্তি</button><button class="chip" data-filter="পড়াশোনা">পড়াশোনা</button><button class="chip" data-filter="সৃজনশীলতা">সৃজনশীলতা</button></div>
+<div class="cards" id="cards">
+<article class="card" data-category="ভাষা"><span class="tag">ভাষা</span><h3>ইংরেজিতে কথা বলা শিখতে চাই</h3><p>আমি বেসিক ইংরেজি শিখতে চাই। বিনিময়ে বাংলা ব্যাকরণে সাহায্য করতে পারি।</p><div class="person"><div class="avatar">র</div><div><b>রাফি</b><br><small>অনলাইনে • ১ ঘণ্টা</small></div></div><a class="btn" href="#join">যোগাযোগের আগ্রহ জানান</a></article>
+<article class="card" data-category="প্রযুক্তি"><span class="tag">প্রযুক্তি</span><h3>Canva ডিজাইন শেখাব</h3><p>সোশ্যাল মিডিয়া পোস্ট ও সাধারণ ডিজাইন শেখাতে পারি। বিনিময়ে ইংরেজি চর্চা করতে চাই।</p><div class="person"><div class="avatar">স</div><div><b>সাদিয়া</b><br><small>অনলাইনে • ১ ঘণ্টা</small></div></div><a class="btn" href="#join">যোগাযোগের আগ্রহ জানান</a></article>
+<article class="card" data-category="পড়াশোনা"><span class="tag">পড়াশোনা</span><h3>গণিতে সাহায্য চাই</h3><p>স্কুলের গণিত বুঝতে চাই। বিনিময়ে বেসিক কম্পিউটার শেখাতে পারি।</p><div class="person"><div class="avatar">ন</div><div><b>নাবিল</b><br><small>অনলাইনে • ১ ঘণ্টা</small></div></div><a class="btn" href="#join">যোগাযোগের আগ্রহ জানান</a></article>
+</div>
+</section>
+<section class="callout"><div><h2>আপনারও কি শেখানোর মতো কিছু আছে?</h2><p class="sub">আপনার দক্ষতা শেয়ার করুন, নতুন কিছু শেখার সুযোগ তৈরি করুন।</p></div><a class="btn submit" href="#join">দক্ষতা যোগ করুন</a></section>
+<section id="join"><h2>কমিউনিটিতে যোগ দিন</h2><p class="sub">নিচের ফর্মটি পূরণ করে আপনার শেখার বা শেখানোর আগ্রহ জানান।</p>
+<div class="formbox"><form id="joinForm">
+<label for="name">আপনার নাম</label><input id="name" required maxlength="40" placeholder="যেমন: ফাহিম">
+<label for="skill">আপনি কী শেখাতে পারেন?</label><input id="skill" required maxlength="70" placeholder="যেমন: ইংরেজি, Canva, গণিত">
+<label for="want">আপনি কী শিখতে চান?</label><input id="want" required maxlength="70" placeholder="যেমন: ভিডিও এডিটিং">
+<label for="mode">কীভাবে শিখতে চান?</label><select id="mode"><option>অনলাইনে</option><option>সরাসরি দেখা করে (নিরাপদ পাবলিক স্থানে)</option><option>দুটোই</option></select>
+<label for="contact">যোগাযোগের উপায় (ঐচ্ছিক)</label><input id="contact" maxlength="80" placeholder="ইমেইল বা যোগাযোগের অন্য উপায়">
+<label for="about">নিজের সম্পর্কে (ঐচ্ছিক)</label><textarea id="about" maxlength="250" placeholder="আপনার শেখার লক্ষ্য সম্পর্কে লিখুন"></textarea>
+<button class="btn submit" type="submit">আমার তথ্য যোগ করুন</button>
+<p class="note">ডেমো নোট: এই প্রাথমিক সংস্করণে ফর্মের তথ্য শুধু আপনার এই ব্রাউজারেই সংরক্ষিত হবে। এটি এখনো কোনো সার্ভারে জমা হয় না বা অন্য ব্যবহারকারী দেখতে পান না। পাবলিক নিবন্ধনের জন্য পরে নিরাপদ অনলাইন ফর্ম/ডেটাবেস যুক্ত করতে হবে।</p>
+</form></div>
+</section>
+</main>
+<footer>এক ঘণ্টার বন্ধু • সময় দিন, দক্ষতা নিন!<br><span class="note">এটি একটি প্রাথমিক প্রোটোটাইপ। কাউকে টাকা, OTP, পাসওয়ার্ড বা সংবেদনশীল তথ্য দেবেন না।</span></footer>
+<div id="toast" role="status"></div>
+<script>
+const chips=[...document.querySelectorAll('.chip')], cards=[...document.querySelectorAll('.card')], search=document.getElementById('search');
+let filter='সব';
+function update(){const q=search.value.trim().toLowerCase();cards.forEach(c=>{const ok=(filter==='সব'||c.dataset.category===filter)&&c.innerText.toLowerCase().includes(q);c.style.display=ok?'flex':'none';});}
+chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;update();}));
+search.addEventListener('input',update);
+document.getElementById('joinForm').addEventListener('submit',e=>{e.preventDefault();const entry={name:document.getElementById('name').value,skill:document.getElementById('skill').value,want:document.getElementById('want').value,mode:document.getElementById('mode').value,contact:document.getElementById('contact').value,about:document.getElementById('about').value,created:new Date().toISOString()};let list=[];try{list=JSON.parse(localStorage.getItem('ekGhontaEntries')||'[]')}catch(_){}list.push(entry);localStorage.setItem('ekGhontaEntries',JSON.stringify(list));const t=document.getElementById('toast');t.textContent='ধন্যবাদ! ডেমো তথ্য এই ব্রাউজারে সংরক্ষিত হয়েছে।';t.style.display='block';setTimeout(()=>t.style.display='none',4000);e.target.reset();});
+</script>
+</body></html>
